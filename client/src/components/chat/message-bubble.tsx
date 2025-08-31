@@ -76,10 +76,3 @@ export default function MessageBubble({ role, content, timestamp, isWelcome }: M
     </div>
   );
 }
-
-function formatTime(timestamp: Date): string {
-  return new Date(timestamp).toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit'
-  });
-}

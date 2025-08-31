@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
-import MessageBubble from "./message-bubble";
-import TypingIndicator from "./typing-indicator";
-import ChatInput from "./chat-input";
-import StatsOverlay from "./stats-overlay";
+import MessageBubble from "./message-bubble.tsx";
+import TypingIndicator from "./typing-indicator.tsx";
+import ChatInput from "./chat-input.tsx";
+import StatsOverlay from "./stats-overlay.tsx";
 import { Volleyball } from "lucide-react";
 import type { ChatSession, Message, ChatStats } from "@shared/schema";
 

@@ -60,6 +60,7 @@ export class MemStorage implements IStorage {
       userId: null,
       createdAt: now,
       updatedAt: now,
+      title: insertSession.title || null,
     };
     this.chatSessions.set(id, session);
     
@@ -137,7 +138,14 @@ export class MemStorage implements IStorage {
 
   async createChatStats(insertStats: InsertChatStats): Promise<ChatStats> {
     const id = randomUUID();
-    const stats: ChatStats = { ...insertStats, id };
+    const stats: ChatStats = { 
+      ...insertStats, 
+      id,
+      roastsSurvived: insertStats.roastsSurvived ?? null,
+      nephewsDefeated: insertStats.nephewsDefeated ?? null,
+      impossiblePlays: insertStats.impossiblePlays ?? null,
+      egoRemaining: insertStats.egoRemaining ?? null,
+    };
     this.chatStats.set(id, stats);
     return stats;
   }
