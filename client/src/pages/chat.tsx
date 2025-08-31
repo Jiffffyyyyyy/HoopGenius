@@ -66,7 +66,7 @@ export default function ChatPage() {
     if (!sessionId && !currentSessionId && !createSessionMutation.isPending) {
       createSessionMutation.mutate();
     }
-  }, [sessionId, currentSessionId, createSessionMutation]);
+  }, [sessionId, currentSessionId, createSessionMutation.isPending, createSessionMutation.mutate]);
 
   const handleSendMessage = (content: string) => {
     if (content.trim()) {
