@@ -1,4 +1,4 @@
-import { useState, KeyboardEvent } from "react";
+import { useState, KeyboardEvent, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Send, Smile } from "lucide-react";
@@ -41,14 +41,16 @@ export default function ChatInput({ onSendMessage, disabled, error }: ChatInputP
     }
   };
 
-  // Show error toast
-  if (error) {
-    toast({
-      title: "Oops! Even BasketballGPT missed that shot.",
-      description: error.message,
-      variant: "destructive",
-    });
-  }
+  // Show error toast with useEffect to avoid re-render loops
+  useEffect(() => {
+    if (error) {
+      toast({
+        title: "Oops! Even BasketballGPT missed that shot.",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  }, [error, toast]);
 
   return (
     <div className="border-t border-border bg-card p-4">
